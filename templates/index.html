@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASL Convert</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      font-family: "Rajdhani", sans-serif;
+      color: #e5e7eb;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      align-items: center;
+      padding: 14px 36px;
+      border-bottom: 1px solid #22d3ee;
+      box-shadow: 0 0 20px rgba(34,211,238,0.35);
+    }
+
+    .logo {
+      font-family: "Orbitron", sans-serif;
+      color: #22d3ee;
+      font-size: 22px;
+      letter-spacing: 2px;
+      margin-right: 40px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      margin-right: auto;
+    }
+
+    .nav-links a {
+      cursor: pointer;
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 17px;
+    }
+
+    .profile img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #22d3ee;
+    }
+
+    /* LOGIN */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .login-card {
+      background: rgba(15,23,42,0.9);
+      padding: 40px;
+      border-radius: 20px;
+      width: 360px;
+      text-align: center;
+      border: 1px solid #22d3ee;
+      box-shadow: 0 0 30px rgba(34,211,238,0.4);
+    }
+
+    .login-card h2 {
+      font-family: "Orbitron", sans-serif;
+      margin-bottom: 28px;
+      color: #38bdf8;
+      font-size: 26px;
+    }
+
+    .oauth {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .google { background: #fff; color: #000; }
+    .github { background: #020617; color: #fff; border: 1px solid #38bdf8; }
+
+    /* PAGES */
+    .page {
+      display: none;
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    .active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .card {
+      background: rgba(15,23,42,0.85);
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid rgba(34,211,238,0.3);
+      box-shadow: 0 0 20px rgba(34,211,238,0.15);
+    }
+
+    .card h2 {
+      font-family: "Orbitron", sans-serif;
+      color: #38bdf8;
+      margin-bottom: 16px;
+    }
+
+    .camera-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #22d3ee;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .prediction {
+      font-size: 36px;
+      text-align: center;
+      padding: 18px;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid #22d3ee;
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid #22d3ee;
+      color: #22d3ee;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #22d3ee;
+      color: #020617;
+    }
+
+    .danger {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+
+    .danger:hover {
+      background: #ef4444;
+      color: #020617;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 12px;
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    /* ASL CHART */
+    .asl-reference {
+      border-radius: 16px;
+      border: 2px solid #22d3ee;
+      margin-bottom: 24px;
+      box-shadow: 0 0 20px rgba(34,211,238,0.25);
+    }
+
+    .asl-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .asl-item {
+      border: 1px solid #22d3ee;
+      border-radius: 14px;
+      padding: 16px;
+      background: #020617;
+    }
+
+    .asl-item span {
+      font-size: 36px;
+      margin-right: 10px;
+    }
+
+    /* HELP */
+    .help-step {
+      margin-bottom: 18px;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .help-step span {
+      font-size: 28px;
+      margin-right: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">🤟 ASL Convert</div>
+  <div class="nav-links">
+    <a onclick="showPage('dashboard')">🏠 Dashboard</a>
+    <a onclick="showPage('asl')">📊 ASL Chart</a>
+    <a onclick="showPage('help')">❓ Help</a>
+  </div>
+  <div class="profile">
+    <img src="https://ui-avatars.com/api/?name=User">
+  </div>
+</nav>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <h2>🔐 Sign in</h2>
+    <button class="oauth google" onclick="login()">Continue with Google</button>
+    <button class="oauth github" onclick="login()">Continue with GitHub</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page active" id="dashboard">
+  <div class="grid">
+    <div class="card">
+      <h2>📷 Live Camera</h2>
+      <div class="camera-frame">
+        <img src="/video">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Detected Text</h2>
+      <div class="prediction" id="prediction">WAITING...</div>
+
+      <div class="actions">
+        <button onclick="toggleSpeech()">🔊 Speech</button>
+        <button onclick="startWord()">▶ Word</button>
+        <button class="danger" onclick="finishWord()">■ Finish</button>
+      </div>
+
+      <hr style="margin:25px 0; border-color:#0ea5e9">
+
+      <h2>🧠 Train Custom Gesture</h2>
+      <input id="label" placeholder="✍️ Enter gesture label">
+      <button style="margin-top:10px" onclick="recordGesture()">📹 Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASL CHART -->
+<div class="page" id="asl">
+  <div class="card">
+    <h2>📊 ASL Alphabet Reference (A–Z)</h2>
+
+    <!-- Reference Image -->
+    <img src="asl_chart.png" alt="ASL Alphabet Chart" class="asl-reference">
+
+    <!-- Full Explanation -->
+    <div class="asl-list">
+      <div class="asl-item"><span>✊</span><b>A:</b> Closed fist, thumb resting on the side.</div>
+      <div class="asl-item"><span>✋</span><b>B:</b> Fingers straight up, thumb folded across palm.</div>
+      <div class="asl-item"><span>🤏</span><b>C:</b> Curve fingers and thumb to form a “C”.</div>
+      <div class="asl-item"><span>☝️</span><b>D:</b> Index finger up, others touch thumb.</div>
+      <div class="asl-item"><span>✊</span><b>E:</b> Fingers bent, fingertips touch thumb.</div>
+      <div class="asl-item"><span>👌</span><b>F:</b> Thumb and index touch, other fingers up.</div>
+      <div class="asl-item"><span>👉</span><b>G:</b> Index and thumb point sideways.</div>
+      <div class="asl-item"><span>✌️</span><b>H:</b> Index and middle fingers sideways.</div>
+      <div class="asl-item"><span>☝️</span><b>I:</b> Pinky finger up.</div>
+      <div class="asl-item"><span>☝️</span><b>J:</b> Draw a “J” in air using pinky.</div>
+      <div class="asl-item"><span>✌️</span><b>K:</b> Index and middle up, thumb between.</div>
+      <div class="asl-item"><span>👍</span><b>L:</b> Thumb and index form an “L”.</div>
+      <div class="asl-item"><span>✊</span><b>M:</b> Thumb under three fingers.</div>
+      <div class="asl-item"><span>✊</span><b>N:</b> Thumb under two fingers.</div>
+      <div class="asl-item"><span>🤏</span><b>O:</b> Fingers and thumb form “O”.</div>
+      <div class="asl-item"><span>👇</span><b>P:</b> Like K but pointing down.</div>
+      <div class="asl-item"><span>👇</span><b>Q:</b> Like G but pointing down.</div>
+      <div class="asl-item"><span>🤞</span><b>R:</b> Index and middle crossed.</div>
+      <div class="asl-item"><span>✊</span><b>S:</b> Closed fist, thumb in front.</div>
+      <div class="asl-item"><span>👍</span><b>T:</b> Thumb between index and middle.</div>
+      <div class="asl-item"><span>✌️</span><b>U:</b> Index and middle together up.</div>
+      <div class="asl-item"><span>✌️</span><b>V:</b> Index and middle apart.</div>
+      <div class="asl-item"><span>🤟</span><b>W:</b> Three fingers up.</div>
+      <div class="asl-item"><span>☝️</span><b>X:</b> Index finger bent like hook.</div>
+      <div class="asl-item"><span>🤙</span><b>Y:</b> Thumb and pinky out.</div>
+      <div class="asl-item"><span>☝️</span><b>Z:</b> Draw the letter “Z” in the air with index finger.</div>
+    </div>
+  </div>
+</div>
+
+<!-- HELP -->
+<div class="page" id="help">
+  <div class="card">
+    <h2>❓ How to Perform Gestures (Video Style)</h2>
+    <div class="help-step"><span>📸</span><b>Camera:</b> Keep hand centered, fully visible.</div>
+    <div class="help-step"><span>💡</span><b>Lighting:</b> Bright, even lighting.</div>
+    <div class="help-step"><span>✋</span><b>Hand:</b> One hand only, palm facing camera.</div>
+    <div class="help-step"><span>⏱️</span><b>Hold:</b> Keep gesture steady for 1–2 seconds.</div>
+    <div class="help-step"><span>▶️</span><b>Word Mode:</b> Show letters one by one.</div>
+    <div class="help-step"><span>■</span><b>Finish:</b> End word recognition.</div>
+  </div>
+</div>
+
+<script>
+  function login() {
+    document.getElementById("loginScreen").style.display = "none";
+  }
+
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+
+  setInterval(() => {
+    fetch("/get_prediction")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("prediction").innerText =
+          (data.prediction || "NO GESTURE").toUpperCase();
+      });
+  }, 1000);
+
+  function toggleSpeech() { fetch("/toggle_speak", { method: "POST" }); }
+  function startWord() { fetch("/start_word_mode", { method: "POST" }); }
+  function finishWord() {
+    fetch("/finish_word", { method: "POST" })
+      .then(res => res.json())
+      .then(data => {
+        if (data.word) document.getElementById("prediction").innerText = data.word;
+      });
+  }
+  function recordGesture() {
+    const label = document.getElementById("label").value.trim();
+    if (!label) return alert("Enter label");
+    fetch("/start_collection", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ label })
+    });
+  }
+</script>
+
+</body>
+</html>
